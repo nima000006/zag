@@ -40,11 +40,14 @@ const items: Item[] = [
 interface DemoProps {
   label: string
   defaultValue?: string | undefined
+  options?: Item[] | undefined
+  dir?: "ltr" | "rtl" | undefined
 }
 
-function AlignedSelect({ label, defaultValue }: DemoProps) {
+function AlignedSelect({ label, defaultValue, options = items, dir }: DemoProps) {
   const service = useMachine(select.machine as select.Machine<Item>, {
-    collection: select.collection({ items }),
+    collection: select.collection({ items: options }),
+    dir,
     id: useId(),
     defaultValue: defaultValue ? [defaultValue] : undefined,
     alignItemWithTrigger: true,
@@ -70,7 +73,7 @@ function AlignedSelect({ label, defaultValue }: DemoProps) {
             <div {...api.getContentProps()}>
               <div {...api.getScrollArrowProps({ placement: "top" })}>▲</div>
               <div {...api.getListProps()}>
-                {items.map((item) => (
+                {options.map((item) => (
                   <div key={item.value} {...api.getItemProps({ item })}>
                     <span {...api.getItemTextProps({ item })}>{item.label}</span>
                     <span {...api.getItemIndicatorProps({ item })}>✓</span>
@@ -114,7 +117,12 @@ export default function Page() {
             <p style={{ fontSize: 13, color: "#666", margin: "0 0 8px" }}>
               Middle — aligned: selected item overlaps trigger value
             </p>
-            <AlignedSelect label="Middle" defaultValue="mango" />
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
+              <AlignedSelect label="Middle" defaultValue="mango" />
+              <AlignedSelect label="Short" defaultValue="cherry" options={items.slice(0, 5)} />
+              <AlignedSelect label="Short RTL" defaultValue="cherry" options={items.slice(0, 5)} dir="rtl" />
+              <AlignedSelect label="Long End" defaultValue="watermelon" />
+            </div>
           </div>
 
           <div style={{ pointerEvents: "auto", textAlign: "center" }}>

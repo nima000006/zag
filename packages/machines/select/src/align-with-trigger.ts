@@ -266,10 +266,9 @@ function alignItemWithTrigger(options: AlignItemWithTriggerOptions): AlignItemWi
     const topOffset = Math.max(0, viewportHeight - idealHeight)
     positionerEl.style.top = positionerRect.height >= maxHeight ? "0px" : toPx(topOffset)!
     positionerEl.style.bottom = "auto"
-    // Shrink by contentOffsetTop so the scroller gains extra scroll room,
-    // compensating for the content being offset inside the positioner.
-    const adjustedHeight = Math.max(0, height - contentOffsetTop)
-    positionerEl.style.height = toPx(adjustedHeight)!
+    // The computed height already includes any offset between the positioner and scroller.
+    // Subtracting it again makes a fitting list scroll and shifts the selected item at the end.
+    positionerEl.style.height = toPx(Math.max(0, height))!
     // Pin to the end of the *resized* scroller. The original used the positioner height as a
     // stand-in for the scroller's, which is smaller once padding and the overlaid scroll
     // arrows are accounted for, leaving mid-list items short of the trigger.

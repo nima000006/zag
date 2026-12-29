@@ -11,7 +11,7 @@ class AlignedSelectModel {
     label: string,
   ) {
     this.root = page.locator("[data-select-root]", {
-      has: page.locator(`[data-select-label]`, { hasText: label }),
+      has: page.locator(`[data-select-label]`, { hasText: new RegExp(`^${label}$`) }),
     })
   }
 
@@ -38,6 +38,10 @@ class AlignedSelectModel {
   /** Content is portaled — find via scope ID, not DOM parent. */
   get content() {
     return this.page.locator(`[data-select-content="${this.scopeId}"]`)
+  }
+
+  get list() {
+    return this.content.locator("[data-select-list]")
   }
 
   get positioner() {
@@ -204,6 +208,55 @@ test.describe("select / align with trigger", () => {
       await I.clickTrigger()
       await I.seeDropdown()
       await I.seeItemInViewport("Watermelon")
+    })
+  })
+  test.describe("list sizing", () => {
+    test.skip(!!process.env.FRAMEWORK && process.env.FRAMEWORK !== "react", "React sizing fixtures")
+
+    for (const [label, style] of [
+      ["Short", ""],
+      ["Short", "border: 4px solid black;"],
+      ["Short", "padding: 8px;"],
+      ["Short RTL", "border: 4px solid black;"],
+      ["Short", "border: 4px solid black; transform: scale(0.98);"],
+    ]) {
+      test(`should fit ${label} with ${style || "no content offset"}`, async ({ page }) => {
+        const I = new AlignedSelectModel(page, label)
+        await I.goto()
+        await page.addStyleTag({ content: `[data-select-content] { ${style} }` })
+        await I.clickTrigger()
+        await I.seeDropdown()
+        await I.seeAlignedMode()
+        await expect.poll(() => I.list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0)
+        await I.dontSeeScrollArrow("top")
+        await I.dontSeeScrollArrow("bottom")
+      })
+    }
+
+    test("should fit a short list with a header above it", async ({ page }) => {
+      const I = new AlignedSelectModel(page, "Short")
+      await I.goto()
+      await page.addStyleTag({
+        content: '[data-select-content]::before { content: "Fruits"; display: block; height: 24px; flex-shrink: 0; }',
+      })
+      await I.clickTrigger()
+      await I.seeDropdown()
+      await I.seeAlignedMode()
+      await expect.poll(() => I.list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0)
+    })
+
+    test("should keep the last item aligned in an overflowing bordered list", async ({ page }) => {
+      const I = new AlignedSelectModel(page, "Long End")
+      await I.goto()
+      await page.addStyleTag({ content: "[data-select-content] { border: 4px solid black; }" })
+      await I.clickTrigger()
+      await I.seeDropdown()
+      await I.seeAlignedMode()
+      await expect.poll(() => I.list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(0)
+      await expect
+        .poll(() => I.list.evaluate((el) => Math.abs(el.scrollHeight - el.clientHeight - el.scrollTop)))
+        .toBeLessThan(2)
+      await I.seeSelectedItemAligned()
     })
   })
 })
