@@ -1,5 +1,24 @@
 # @zag-js/agent
 
+## 2.0.0-next.10
+
+### Patch Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`2287eee`](https://github.com/chakra-ui/zag/commit/2287eeeb47491aef6167b48389fe0dcafcff312a) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - **Breaking:** Remove `cascadeSelectAgent`, since
+  `@zag-js/cascade-select` is removed.
+- Updated dependencies [[`1f36ffc`](https://github.com/chakra-ui/zag/commit/1f36ffcbeb7e274b97c50263520e09dd3e1a23c8),
+  [`4550d9a`](https://github.com/chakra-ui/zag/commit/4550d9aac06ace6272ab05ce6a386ce448c9a80d),
+  [`0d561b6`](https://github.com/chakra-ui/zag/commit/0d561b69c2035ada28142fd0b52950a8c78ca648),
+  [`0d561b6`](https://github.com/chakra-ui/zag/commit/0d561b69c2035ada28142fd0b52950a8c78ca648),
+  [`b4f2628`](https://github.com/chakra-ui/zag/commit/b4f2628a8b0f27c6913689d97dd7afb859f9cf63),
+  [`6a4156c`](https://github.com/chakra-ui/zag/commit/6a4156cb345e93912892dbdceca56cba23bf018d),
+  [`415256f`](https://github.com/chakra-ui/zag/commit/415256f1495fa8f8c04a58ab4e5b44df78a75524)]:
+  - @zag-js/dom-query@2.0.0-next.10
+  - @zag-js/core@2.0.0-next.10
+  - @zag-js/types@2.0.0-next.10
+
 ## 2.0.0-next.9
 
 ### Patch Changes

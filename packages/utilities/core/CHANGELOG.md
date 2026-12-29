@@ -1,5 +1,67 @@
 # @zag-js/utils
 
+## 2.0.0-next.10
+
+### Patch Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`9f1e074`](https://github.com/chakra-ui/zag/commit/9f1e07497f11071197683e1a53550c6ad41ada2f) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - Fix Date Picker changing the selected date on blur in
+  `it-CH` and `te`. Accept the separators displayed by the picker when typing, and read dates with or without the year
+  suffix in `bg` and `mk`.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`29128ed`](https://github.com/chakra-ui/zag/commit/29128ed863d66e5530634ea8ce0c6eea8bb14600) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix dropping a folder losing the files in its
+  subfolders.
+
+  - Fix a file or folder that can't be read stopping the whole drop. The other files are now added and the dropzone
+    leaves the dragging state.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`34349f9`](https://github.com/chakra-ui/zag/commit/34349f96b35d4f118b85ab13a0fe815c55e6e5e3) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix `formatDate` using `timeZone` only for the zone
+  name, and not for the date and time.
+
+  - Fix `formatDate` ignoring the calendar and digits of the locale in numbers.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix `highlightWord` not matching `İ` when searching for
+  `i` with `ignoreCase`.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`b6fd1a6`](https://github.com/chakra-ui/zag/commit/b6fd1a6a85d4d18dc03dbc889dd5ff72e6ea84b2) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix `highlightWord` highlighting only part of a word
+  when a shorter query that starts it is listed first.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix entries of a `Map`, `Headers`, `FormData` or
+  `URLSearchParams` in a JSON tree taking over another entry's node value when one is deleted or moved.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`1b22fef`](https://github.com/chakra-ui/zag/commit/1b22fefff970dbdf166a2ff96fa3167b13d22712) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix JSON tree entries of a `Map`, `Headers` or
+  `URLSearchParams` sharing the same node value when their keys read the same. Saved expanded or selected values for the
+  key and value nodes of these entries no longer match.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`05cde7b`](https://github.com/chakra-ui/zag/commit/05cde7bd702e223c96d1ee5e91297eec5a92c156) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Show invalid dates as `Invalid Date` in the JSON tree
+  instead of throwing.
+
+  - Fix the JSON tree throwing on a `stack` property that isn't a string.
+
+  - Fix the JSON tree throwing on objects whose `constructor` is named like a typed array.
+
+  - Fix the JSON tree throwing on map keys without a prototype, and on React element props that can't become a string.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`dd906b6`](https://github.com/chakra-ui/zag/commit/dd906b6c7d5148f444531fb851a93a3456a756e6) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add `mirrorAngle()`, `snapAngleToStep()`,
+  `getLastAngle()` and `moveAngle()` to `@zag-js/utils/geometry`.
+
 ## 2.0.0-next.9
 
 ### Patch Changes

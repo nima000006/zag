@@ -1,5 +1,83 @@
 # @zag-js/dnd
 
+## 2.0.0-next.10
+
+### Major Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`9313301`](https://github.com/chakra-ui/zag/commit/9313301fb48efd91b35f9a2976533286529a8b52) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Make `canDrop` take one object, like `onDrop`. It now
+  also gets `values`, every item being dragged.
+
+  ```diff
+  - canDrop: (source, target, placement) => source !== target
+  + canDrop: ({ source, target, placement }) => source !== target
+  ```
+
+  - Make the `dragOver` and `drop` translations take one object.
+
+    ```diff
+    - drop: (source, target, placement, tree) => `Dropped ${source}`
+    + drop: ({ source, target, placement, tree }) => `Dropped ${source}`
+    ```
+
+### Minor Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`6943ece`](https://github.com/chakra-ui/zag/commit/6943ecea305bbc43e2f381d15ca4d0aefa7b6eef) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add keyboard moves for trees: `Up` and `Down` step
+  through the rows, `Left` and `Right` change the level.
+  - Add the folder and level to the `dragOver` and `drop` translations in a tree, and a `dragOrigin` translation.
+  - Fix keyboard drags moving to rows that are scrolled out of view.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`ac4c36e`](https://github.com/chakra-ui/zag/commit/ac4c36e7ea161afcd985552879cd44547d48bd30) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add `getValuePath` and `indent` for trees, to choose
+  the level of a drop by dragging sideways.
+
+### Patch Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`7bf583d`](https://github.com/chakra-ui/zag/commit/7bf583d06bf122aa32477e8e5da448508b41360f) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix `onDragOver` not firing while the pointer moves
+  within the same target.
+  - Fix pending drag timers running after the component unmounts.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`2d77451`](https://github.com/chakra-ui/zag/commit/2d7745191ed894a2b0723b70cc1e58697cb1d48d) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Remove test files and a bundled copy of vitest from the
+  published package.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`cc4d2eb`](https://github.com/chakra-ui/zag/commit/cc4d2ebb2dedd79c67d3ff2fccba73a0212a7f6e) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix drops landing in the previous folder or column when
+  dragging from its last item to the next one.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`66b69f9`](https://github.com/chakra-ui/zag/commit/66b69f96ff1c5fca104877be0b48cb452bf66a7f) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Make keyboard drags faster in large trees.
+  - Fix trees allowing drops that `dropPlacements` leaves out.
+- Updated dependencies [[`1f36ffc`](https://github.com/chakra-ui/zag/commit/1f36ffcbeb7e274b97c50263520e09dd3e1a23c8),
+  [`4550d9a`](https://github.com/chakra-ui/zag/commit/4550d9aac06ace6272ab05ce6a386ce448c9a80d),
+  [`9f1e074`](https://github.com/chakra-ui/zag/commit/9f1e07497f11071197683e1a53550c6ad41ada2f),
+  [`0d561b6`](https://github.com/chakra-ui/zag/commit/0d561b69c2035ada28142fd0b52950a8c78ca648),
+  [`0d561b6`](https://github.com/chakra-ui/zag/commit/0d561b69c2035ada28142fd0b52950a8c78ca648),
+  [`b4f2628`](https://github.com/chakra-ui/zag/commit/b4f2628a8b0f27c6913689d97dd7afb859f9cf63),
+  [`29128ed`](https://github.com/chakra-ui/zag/commit/29128ed863d66e5530634ea8ce0c6eea8bb14600),
+  [`34349f9`](https://github.com/chakra-ui/zag/commit/34349f96b35d4f118b85ab13a0fe815c55e6e5e3),
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83),
+  [`b6fd1a6`](https://github.com/chakra-ui/zag/commit/b6fd1a6a85d4d18dc03dbc889dd5ff72e6ea84b2),
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83),
+  [`1b22fef`](https://github.com/chakra-ui/zag/commit/1b22fefff970dbdf166a2ff96fa3167b13d22712),
+  [`05cde7b`](https://github.com/chakra-ui/zag/commit/05cde7bd702e223c96d1ee5e91297eec5a92c156),
+  [`6a4156c`](https://github.com/chakra-ui/zag/commit/6a4156cb345e93912892dbdceca56cba23bf018d),
+  [`415256f`](https://github.com/chakra-ui/zag/commit/415256f1495fa8f8c04a58ab4e5b44df78a75524),
+  [`dd906b6`](https://github.com/chakra-ui/zag/commit/dd906b6c7d5148f444531fb851a93a3456a756e6)]:
+  - @zag-js/dom-query@2.0.0-next.10
+  - @zag-js/utils@2.0.0-next.10
+  - @zag-js/core@2.0.0-next.10
+  - @zag-js/types@2.0.0-next.10
+
 ## 2.0.0-next.9
 
 ### Patch Changes

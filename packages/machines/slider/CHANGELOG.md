@@ -1,5 +1,50 @@
 # @zag-js/slider
 
+## 2.0.0-next.10
+
+### Patch Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`e40b871`](https://github.com/chakra-ui/zag/commit/e40b8711fd831be740c291b2895e3adebbd1b6e6) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix focus, scrolling and keyboard navigation breaking
+  when merged props replace an element's `id`.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`5f1fa68`](https://github.com/chakra-ui/zag/commit/5f1fa684da21ea94232289c33180673816bc2d74) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix `api.setValue` limiting each thumb by the old
+  position of its neighbours, so `[20, 40]` set to `[60, 80]` ended up as `[40, 80]`.
+
+  - Fix `api.setValue` throwing when given more values than there are thumbs.
+
+  - Fix `value` and `defaultValue` moving both thumbs, or throwing, when they're closer than `minStepsBetweenThumbs`.
+    Only the thumb that needs to move does.
+
+  - Sort values passed out of order.
+
+  - Fix `onValueChangeEnd` not firing in React when a controlled slider changes from a timeout or promise. It now
+    reports the last value sent to `onValueChange`, even if the parent ignores or adjusts it.
+
+- Updated dependencies [[`1f36ffc`](https://github.com/chakra-ui/zag/commit/1f36ffcbeb7e274b97c50263520e09dd3e1a23c8),
+  [`4550d9a`](https://github.com/chakra-ui/zag/commit/4550d9aac06ace6272ab05ce6a386ce448c9a80d),
+  [`9f1e074`](https://github.com/chakra-ui/zag/commit/9f1e07497f11071197683e1a53550c6ad41ada2f),
+  [`0d561b6`](https://github.com/chakra-ui/zag/commit/0d561b69c2035ada28142fd0b52950a8c78ca648),
+  [`0d561b6`](https://github.com/chakra-ui/zag/commit/0d561b69c2035ada28142fd0b52950a8c78ca648),
+  [`b4f2628`](https://github.com/chakra-ui/zag/commit/b4f2628a8b0f27c6913689d97dd7afb859f9cf63),
+  [`29128ed`](https://github.com/chakra-ui/zag/commit/29128ed863d66e5530634ea8ce0c6eea8bb14600),
+  [`34349f9`](https://github.com/chakra-ui/zag/commit/34349f96b35d4f118b85ab13a0fe815c55e6e5e3),
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83),
+  [`b6fd1a6`](https://github.com/chakra-ui/zag/commit/b6fd1a6a85d4d18dc03dbc889dd5ff72e6ea84b2),
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83),
+  [`1b22fef`](https://github.com/chakra-ui/zag/commit/1b22fefff970dbdf166a2ff96fa3167b13d22712),
+  [`05cde7b`](https://github.com/chakra-ui/zag/commit/05cde7bd702e223c96d1ee5e91297eec5a92c156),
+  [`6a4156c`](https://github.com/chakra-ui/zag/commit/6a4156cb345e93912892dbdceca56cba23bf018d),
+  [`415256f`](https://github.com/chakra-ui/zag/commit/415256f1495fa8f8c04a58ab4e5b44df78a75524),
+  [`dd906b6`](https://github.com/chakra-ui/zag/commit/dd906b6c7d5148f444531fb851a93a3456a756e6)]:
+  - @zag-js/dom-query@2.0.0-next.10
+  - @zag-js/utils@2.0.0-next.10
+  - @zag-js/core@2.0.0-next.10
+  - @zag-js/types@2.0.0-next.10
+
 ## 2.0.0-next.9
 
 ### Patch Changes

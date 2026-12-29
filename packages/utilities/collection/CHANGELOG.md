@@ -1,5 +1,37 @@
 # @zag-js/collection
 
+## 2.0.0-next.10
+
+### Minor Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`ae225a9`](https://github.com/chakra-ui/zag/commit/ae225a92d64b1606b2f800a86761a24e988a1529) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Add `drop` to the tree collection, to move nodes with
+  the details from the `dnd` machine's `onDrop`.
+
+### Patch Changes
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`07975e2`](https://github.com/chakra-ui/zag/commit/07975e2e9451e3ef849b8a05b64313b6b9fb6bf6) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Make `getValuePath` on tree collections accept a value,
+  not only an index path.
+
+- [#3905](https://github.com/chakra-ui/zag/pull/3905)
+  [`9eac178`](https://github.com/chakra-ui/zag/commit/9eac178129b289ec7bb600cf16237ed36f7e220c) Thanks
+  [@github-actions](https://github.com/apps/github-actions)! - - Fix disabled nodes being checked with their folder,
+  focused by typeahead, and opened when they're links.
+  - Fix `Ctrl + A`, Shift ranges and `api.select()` selecting disabled nodes.
+- Updated dependencies [[`9f1e074`](https://github.com/chakra-ui/zag/commit/9f1e07497f11071197683e1a53550c6ad41ada2f),
+  [`29128ed`](https://github.com/chakra-ui/zag/commit/29128ed863d66e5530634ea8ce0c6eea8bb14600),
+  [`34349f9`](https://github.com/chakra-ui/zag/commit/34349f96b35d4f118b85ab13a0fe815c55e6e5e3),
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83),
+  [`b6fd1a6`](https://github.com/chakra-ui/zag/commit/b6fd1a6a85d4d18dc03dbc889dd5ff72e6ea84b2),
+  [`3517204`](https://github.com/chakra-ui/zag/commit/3517204b53b8788ea092ce419317ff010c377e83),
+  [`1b22fef`](https://github.com/chakra-ui/zag/commit/1b22fefff970dbdf166a2ff96fa3167b13d22712),
+  [`05cde7b`](https://github.com/chakra-ui/zag/commit/05cde7bd702e223c96d1ee5e91297eec5a92c156),
+  [`dd906b6`](https://github.com/chakra-ui/zag/commit/dd906b6c7d5148f444531fb851a93a3456a756e6)]:
+  - @zag-js/utils@2.0.0-next.10
+
 ## 2.0.0-next.9
 
 ### Patch Changes
